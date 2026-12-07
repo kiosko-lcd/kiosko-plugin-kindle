@@ -1,0 +1,38 @@
+{
+  "name": "kiosko-plugin-kindle",
+  "version": "0.1.0",
+  "description": "An old Kindle as a Kiosko screen: plugged in and jailbroken, it asks for its picture every minute over the local network and draws it in its 16 grays, only what changed, with a full refresh now and then. Kindle 2 to Paperwhite 6, Oasis, Scribe and Colorsoft, found out from the serial number. Kiosko's side: the device, its small HTTP server and the protocol a Kindle client follows.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Loksly <info@kioskolcd.dev> (https://kioskolcd.dev)",
+  "keywords": ["kiosko", "kiosko-plugin", "lcd", "kindle", "e-ink", "eink", "e-paper", "eips", "fbink", "kindle-dash", "screen", "device"],
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-kindle#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/kiosko-lcd/kiosko-plugin-kindle.git" },
+  "bugs": { "url": "https://github.com/kiosko-lcd/kiosko-plugin-kindle/issues" },
+  "exports": { ".": { "source": "./src/index.ts", "default": "./dist/index.js" } },
+  "kiosko": {
+    "plugin": "./dist/index.js",
+    "id": "kindle",
+    "sdk": "^0.2.0",
+    "requires": ["devices"],
+    "languages": ["en", "es", "de", "zh-Hant", "zh-Hans"],
+    "manifest": "./kiosko-manifest.json"
+  },
+  "files": ["dist", "docs", "kiosko-manifest.json", "README.md", "NOTICE", "LICENSE"],
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --conditions=source --test --test-concurrency=1 \"src/**/*.test.ts\"",
+    "check": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": { "@kiosko/sdk": "^0.2.0" },
+  "devDependencies": {
+    "@kiosko/sdk": "^0.2.28",
+    "@loksly/lcd-canvas-kit": "^0.2.0",
+    "@napi-rs/canvas": "^1.0.10",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3"
+  }
+}
