@@ -1,0 +1,756 @@
+{
+  "manifest": 1,
+  "id": "kindle",
+  "package": "kiosko-plugin-kindle",
+  "name": {
+    "en": "Kindle screens",
+    "es": "Pantallas Kindle",
+    "de": "Kindle-Bildschirme",
+    "zh-Hans": "Kindle 屏幕",
+    "zh-Hant": "Kindle 螢幕"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "An old Kindle as a Kiosko screen: plugged in and jailbroken, it asks for its picture every minute over the local network and draws it in its 16 grays, only what changed, with a full refresh now and then to clear the ghosts. Kindle 2 to Paperwhite 6, Oasis, Scribe and Colorsoft, found out from the serial number. This is Kiosko’s side: the Kindle needs a small client of its own, described in docs/protocol.md.",
+    "es": "Un Kindle viejo como pantalla de Kiosko: enchufado y con jailbreak, pide su imagen cada minuto por la red local y la pinta en sus 16 grises, solo lo que cambia, con un refresco completo de vez en cuando para limpiar el fantasma. Del Kindle 2 al Paperwhite 6, Oasis, Scribe y Colorsoft, reconocido por el número de serie. Este es el lado de Kiosko: el Kindle necesita un cliente pequeño propio, descrito en docs/protocol.md.",
+    "de": "Ein alter Kindle als Kiosko-Bildschirm: eingesteckt und mit Jailbreak holt er jede Minute sein Bild über das lokale Netz und zeichnet es in seinen 16 Graustufen, nur das Geänderte, ab und zu vollständig aufgefrischt gegen Geisterbilder. Vom Kindle 2 bis zum Paperwhite 6, Oasis, Scribe und Colorsoft, erkannt an der Seriennummer. Das ist Kioskos Seite: Der Kindle braucht einen kleinen eigenen Client, beschrieben in docs/protocol.md.",
+    "zh-Hans": "把旧 Kindle 变成 Kiosko 屏幕：插上电并越狱后，它每分钟通过局域网请求一次画面，以 16 级灰度绘制，只更新变化的部分，并不时完整刷新以清除残影。支持 Kindle 2 到 Paperwhite 6、Oasis、Scribe 和 Colorsoft，按序列号自动识别。这是 Kiosko 一侧：Kindle 还需要一个小客户端，见 docs/protocol.md。",
+    "zh-Hant": "把舊 Kindle 變成 Kiosko 螢幕：插上電並越獄後，它每分鐘透過區域網路請求一次畫面，以 16 階灰度繪製，只更新變化的部分，並不時完整刷新以清除殘影。支援 Kindle 2 到 Paperwhite 6、Oasis、Scribe 和 Colorsoft，依序號自動識別。這是 Kiosko 一側：Kindle 還需要一個小用戶端，見 docs/protocol.md。"
+  },
+  "author": "Loksly",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-kindle#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-kindle",
+  "icon": "book-open",
+  "sdk": "^0.2.0",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "system"
+  ],
+  "tags": [
+    "kindle",
+    "e-ink",
+    "battery",
+    "batería"
+  ],
+  "permissions": {
+    "screens": [
+      "screen"
+    ],
+    "network": [
+      "lan"
+    ]
+  },
+  "riskyOptions": [
+    {
+      "path": "kindle/screen: token",
+      "risk": [],
+      "secret": true
+    },
+    {
+      "path": "kindle/screen: host",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    }
+  ],
+  "requires": [],
+  "capabilities": [
+    "devices"
+  ],
+  "kiosko": "0.2.17",
+  "optional": [
+    {
+      "type": "core/clock",
+      "plugin": "core"
+    },
+    {
+      "type": "weather/forecast",
+      "plugin": "weather"
+    },
+    {
+      "type": "calendar/next",
+      "plugin": "calendar"
+    },
+    {
+      "type": "calendar/agenda",
+      "plugin": "calendar"
+    },
+    {
+      "type": "flights/closest",
+      "plugin": "flights"
+    }
+  ],
+  "widgets": [
+    {
+      "type": "kindle/status",
+      "name": {
+        "en": "Kindle status",
+        "es": "Estado del Kindle",
+        "de": "Kindle-Status",
+        "zh-Hans": "Kindle 状态",
+        "zh-Hant": "Kindle 狀態"
+      },
+      "description": {
+        "en": "Each Kindle screen on a line: its battery, whether it charges and when it last asked for its picture. On a Kindle’s own page it shows its own battery.",
+        "es": "Cada pantalla Kindle en una línea: su batería, si carga y cuándo pidió su imagen por última vez. En la página del propio Kindle muestra su batería.",
+        "de": "Jeder Kindle-Bildschirm in einer Zeile: sein Akku, ob er lädt und wann er zuletzt sein Bild holte. Auf der eigenen Seite eines Kindles zeigt er dessen Akku.",
+        "zh-Hans": "每个 Kindle 屏幕一行：电量、是否充电以及最近一次请求画面的时间。放在 Kindle 自己的页面上即显示它自己的电量。",
+        "zh-Hant": "每個 Kindle 螢幕一行：電量、是否充電以及最近一次請求畫面的時間。放在 Kindle 自己的頁面上即顯示它自己的電量。"
+      },
+      "icon": "battery-medium",
+      "category": "system",
+      "tags": [
+        "kindle",
+        "e-ink",
+        "battery",
+        "batería"
+      ],
+      "size": {
+        "min": {
+          "w": 160,
+          "h": 28
+        },
+        "preferred": {
+          "w": 360,
+          "h": 60
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "kindle/kindles"
+      ],
+      "options": {
+        "default": {
+          "screens": [],
+          "batteryWarn": 30,
+          "batteryAlert": 15,
+          "showName": true
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "screens": {
+            "title": "Screens",
+            "description": "Names or ids of the Kindle screens to show. Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Screens",
+                "es": "Pantallas",
+                "de": "Bildschirme",
+                "zh-Hans": "屏幕",
+                "zh-Hant": "螢幕"
+              },
+              "help": {
+                "en": "Names or ids of the Kindle screens to show. Empty: all.",
+                "es": "Nombres o ids de las pantallas Kindle que mostrar. Vacío: todas.",
+                "de": "Namen oder IDs der anzuzeigenden Kindle-Bildschirme. Leer: alle.",
+                "zh-Hans": "要显示的 Kindle 屏幕名称或 ID。留空：全部。",
+                "zh-Hant": "要顯示的 Kindle 螢幕名稱或 ID。留空：全部。"
+              },
+              "widget": "filter"
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*"
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "batteryWarn": {
+            "title": "Battery in amber under",
+            "description": "Only while it isn’t charging. 0: never.",
+            "default": 30,
+            "x-ui": {
+              "label": {
+                "en": "Battery in amber under",
+                "es": "Batería en ámbar por debajo de",
+                "de": "Akku gelb unter",
+                "zh-Hans": "电量低于此值显示琥珀色",
+                "zh-Hant": "電量低於此值顯示琥珀色"
+              },
+              "help": {
+                "en": "Only while it isn’t charging. 0: never.",
+                "es": "Solo si no está cargando. 0: nunca.",
+                "de": "Nur wenn er nicht lädt. 0: nie.",
+                "zh-Hans": "仅在未充电时。0：从不。",
+                "zh-Hant": "僅在未充電時。0：從不。"
+              },
+              "unit": "%"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "batteryAlert": {
+            "title": "Battery in red under",
+            "description": "Only while it isn’t charging. 0: never.",
+            "default": 15,
+            "x-ui": {
+              "label": {
+                "en": "Battery in red under",
+                "es": "Batería en rojo por debajo de",
+                "de": "Akku rot unter",
+                "zh-Hans": "电量低于此值显示红色",
+                "zh-Hant": "電量低於此值顯示紅色"
+              },
+              "help": {
+                "en": "Only while it isn’t charging. 0: never.",
+                "es": "Solo si no está cargando. 0: nunca.",
+                "de": "Nur wenn er nicht lädt. 0: nie.",
+                "zh-Hans": "仅在未充电时。0：从不。",
+                "zh-Hant": "僅在未充電時。0：從不。"
+              },
+              "unit": "%"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "showName": {
+            "title": "Show the screen’s name",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Show the screen’s name",
+                "es": "Mostrar el nombre de la pantalla",
+                "de": "Namen des Bildschirms zeigen",
+                "zh-Hans": "显示屏幕名称",
+                "zh-Hant": "顯示螢幕名稱"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/status.png",
+      "animated": false,
+      "urgent": false
+    }
+  ],
+  "sources": [
+    {
+      "type": "kindle/kindles",
+      "name": {
+        "en": "Kindle screens",
+        "es": "Pantallas Kindle",
+        "de": "Kindle-Bildschirme",
+        "zh-Hans": "Kindle 屏幕",
+        "zh-Hant": "Kindle 螢幕"
+      },
+      "description": {
+        "en": "The Kindle screens and what their Kindles last said: battery, charging, client and when they asked.",
+        "es": "Las pantallas Kindle y lo último que dijeron sus Kindle: batería, si cargan, cliente y cuándo pidieron.",
+        "de": "Die Kindle-Bildschirme und was ihre Kindles zuletzt meldeten: Akku, Laden, Client und wann sie fragten.",
+        "zh-Hans": "Kindle 屏幕以及它们最近报告的信息：电量、是否充电、客户端和请求时间。",
+        "zh-Hant": "Kindle 螢幕以及它們最近回報的資訊：電量、是否充電、用戶端和請求時間。"
+      },
+      "polled": true,
+      "intervalMs": 60000,
+      "options": {
+        "default": {
+          "batteryAlert": 0,
+          "batteryWarn": 20
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "batteryAlert": {
+            "title": "Urgent alert when the battery is under",
+            "description": "Only while it isn’t charging; a critical alert, which quiet hours let through. 0: none.",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "Urgent alert when the battery is under",
+                "es": "Aviso urgente si la batería baja de",
+                "de": "Dringender Hinweis, wenn der Akku unter",
+                "zh-Hans": "电量低于此值时紧急提醒",
+                "zh-Hant": "電量低於此值時緊急提醒"
+              },
+              "help": {
+                "en": "Only while it isn’t charging; a critical alert, which quiet hours let through. 0: none.",
+                "es": "Solo si no está cargando; un aviso crítico, que pasa también en horas de silencio. 0: ninguno.",
+                "de": "Nur wenn er nicht lädt; ein kritischer Hinweis, der auch in Ruhezeiten kommt. 0: keiner.",
+                "zh-Hans": "仅在未充电时；紧急提醒在免打扰时段也会显示。0：不提醒。",
+                "zh-Hant": "僅在未充電時；緊急提醒在勿擾時段也會顯示。0：不提醒。"
+              },
+              "unit": "%"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "batteryWarn": {
+            "title": "Alert when the battery is under",
+            "description": "Only while it isn’t charging: a Kindle that should be plugged in. 0: no alert.",
+            "default": 20,
+            "x-ui": {
+              "label": {
+                "en": "Alert when the battery is under",
+                "es": "Aviso si la batería baja de",
+                "de": "Hinweis, wenn der Akku unter",
+                "zh-Hans": "电量低于此值时提醒",
+                "zh-Hant": "電量低於此值時提醒"
+              },
+              "help": {
+                "en": "Only while it isn’t charging: a Kindle that should be plugged in. 0: no alert.",
+                "es": "Solo si no está cargando: un Kindle que debería estar enchufado. 0: sin aviso.",
+                "de": "Nur wenn er nicht lädt: ein Kindle, der eingesteckt sein sollte. 0: kein Hinweis.",
+                "zh-Hans": "仅在未充电时：本应插着电的 Kindle。0：不提醒。",
+                "zh-Hant": "僅在未充電時：本應插著電的 Kindle。0：不提醒。"
+              },
+              "unit": "%"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      }
+    }
+  ],
+  "interludes": [],
+  "devices": [
+    {
+      "type": "kindle/screen",
+      "name": {
+        "en": "Kindle (asks over the network)",
+        "es": "Kindle (pide por la red)",
+        "de": "Kindle (fragt über das Netz)",
+        "zh-Hans": "Kindle（通过网络请求）",
+        "zh-Hant": "Kindle（透過網路請求）"
+      },
+      "description": {
+        "en": "A jailbroken Kindle on the local network that asks for its picture every minute and draws it in its 16 grays: only what changed, with a full refresh now and then. The Kindle needs a small client of its own (see the plugin’s docs/protocol.md).",
+        "es": "Un Kindle con jailbreak en la red local que pide su imagen cada minuto y la pinta en sus 16 grises: solo lo que cambia, con un refresco completo de vez en cuando. El Kindle necesita un cliente pequeño propio (ver docs/protocol.md del plugin).",
+        "de": "Ein Kindle mit Jailbreak im lokalen Netz, der jede Minute sein Bild holt und in seinen 16 Graustufen zeichnet: nur das Geänderte, ab und zu vollständig aufgefrischt. Der Kindle braucht einen kleinen eigenen Client (siehe docs/protocol.md des Plugins).",
+        "zh-Hans": "局域网中已越狱的 Kindle，每分钟请求一次画面并以 16 级灰度绘制：只更新变化的部分，不时完整刷新一次。Kindle 需要一个小客户端（见插件的 docs/protocol.md）。",
+        "zh-Hant": "區域網路中已越獄的 Kindle，每分鐘請求一次畫面並以 16 階灰度繪製：只更新變化的部分，不時完整刷新一次。Kindle 需要一個小用戶端（見外掛的 docs/protocol.md）。"
+      },
+      "icon": "book-open",
+      "color": {
+        "kind": "gray",
+        "levels": 16
+      },
+      "pull": true,
+      "options": {
+        "default": {
+          "token": "",
+          "model": "auto",
+          "intervalMs": 60000,
+          "fullEveryMs": 900000,
+          "fullOnTheHour": false,
+          "fullAbovePct": 15,
+          "depth": "auto",
+          "host": "0.0.0.0",
+          "port": 7433,
+          "askOffsetMs": 5000
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "token": {
+            "title": "Access token",
+            "description": "Goes in the address the Kindle asks (http://…/v1/<token>/next): 16 to 64 letters, digits, - or _. Empty: the screen’s status suggests one to paste here. Change it to shut out a Kindle that had the old one. Secret: leave it empty (or a placeholder such as \"<token>\"). Kiosko keeps the value it already has, or asks for it in the editor.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Access token",
+                "es": "Token de acceso",
+                "de": "Zugangstoken",
+                "zh-Hans": "访问令牌",
+                "zh-Hant": "存取權杖"
+              },
+              "help": {
+                "en": "Goes in the address the Kindle asks (http://…/v1/<token>/next): 16 to 64 letters, digits, - or _. Empty: the screen’s status suggests one to paste here. Change it to shut out a Kindle that had the old one.",
+                "es": "Va en la dirección que pide el Kindle (http://…/v1/<token>/next): de 16 a 64 letras, cifras, - o _. Vacío: el estado de la pantalla te sugiere uno para pegarlo aquí. Cámbialo para dejar fuera a un Kindle que tuviera el viejo.",
+                "de": "Steht in der Adresse, die der Kindle abfragt (http://…/v1/<token>/next): 16 bis 64 Buchstaben, Ziffern, - oder _. Leer: Der Status des Bildschirms schlägt einen zum Einfügen vor. Ändere ihn, um einen Kindle mit dem alten auszusperren.",
+                "zh-Hans": "写在 Kindle 请求的地址里（http://…/v1/<令牌>/next）：16 到 64 个字母、数字、- 或 _。留空：屏幕状态会建议一个，复制到这里即可。更换它即可把持有旧令牌的 Kindle 拒之门外。",
+                "zh-Hant": "寫在 Kindle 請求的網址裡（http://…/v1/<權杖>/next）：16 到 64 個字母、數字、- 或 _。留空：螢幕狀態會建議一個，複製到這裡即可。更換它即可把持有舊權杖的 Kindle 擋在門外。"
+              },
+              "secret": true
+            },
+            "x-secret": true,
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "description": "Found out from the serial number the Kindle sends. Choose one to force it; a Colorsoft gets colour only when chosen here. Only the Kindle 4 NT is being tried on a real device; the others follow KOReader, FBInk and MobileRead.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Model",
+                "es": "Modelo",
+                "de": "Modell",
+                "zh-Hans": "型号",
+                "zh-Hant": "型號"
+              },
+              "help": {
+                "en": "Found out from the serial number the Kindle sends. Choose one to force it; a Colorsoft gets colour only when chosen here. Only the Kindle 4 NT is being tried on a real device; the others follow KOReader, FBInk and MobileRead.",
+                "es": "Se sabe por el número de serie que manda el Kindle. Elige uno para forzarlo; un Colorsoft solo recibe color si lo eliges aquí. Solo el Kindle 4 NT se está probando con uno de verdad; los demás siguen a KOReader, FBInk y MobileRead.",
+                "de": "Wird an der Seriennummer erkannt, die der Kindle schickt. Wähle eines, um es festzulegen; ein Colorsoft bekommt nur Farbe, wenn er hier gewählt ist. Nur der Kindle 4 NT wird an einem echten Gerät getestet; die anderen folgen KOReader, FBInk und MobileRead.",
+                "zh-Hans": "根据 Kindle 发送的序列号识别。可选择一个强制使用；Colorsoft 只有在这里选中时才会收到彩色画面。目前只有 Kindle 4 NT 在真机上测试；其余型号依据 KOReader、FBInk 和 MobileRead 的资料。",
+                "zh-Hant": "根據 Kindle 傳送的序號識別。可選擇一個強制使用；Colorsoft 只有在這裡選取時才會收到彩色畫面。目前只有 Kindle 4 NT 在實機上測試；其餘型號依據 KOReader、FBInk 和 MobileRead 的資料。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "Find out from the Kindle",
+                  "es": "Lo dice el Kindle",
+                  "de": "Vom Kindle erkennen",
+                  "zh-Hans": "由 Kindle 自动识别",
+                  "zh-Hant": "由 Kindle 自動識別"
+                },
+                "k2": "Kindle 2 · 600×800",
+                "dx": "Kindle DX · 824×1200",
+                "dxg": "Kindle DX Graphite · 824×1200",
+                "k3": "Kindle Keyboard (3rd gen) · 600×800",
+                "k4": "Kindle 4 NT (2011) · 600×800",
+                "k4b": "Kindle 4 NT, black (2012, \"Kindle 5\") · 600×800",
+                "kt": "Kindle Touch · 600×800",
+                "pw1": "Kindle Paperwhite 1 · 758×1024",
+                "pw2": "Kindle Paperwhite 2 · 758×1024",
+                "kt2": "Kindle (7th gen) · 600×800",
+                "kv": "Kindle Voyage · 1072×1448",
+                "pw3": "Kindle Paperwhite 3 · 1072×1448",
+                "koa": "Kindle Oasis 1 · 1072×1448",
+                "kt3": "Kindle (8th gen) · 600×800",
+                "koa2": "Kindle Oasis 2 · 1264×1680",
+                "pw4": "Kindle Paperwhite 4 · 1072×1448",
+                "kt4": "Kindle (10th gen) · 600×800",
+                "koa3": "Kindle Oasis 3 · 1264×1680",
+                "pw5": "Kindle Paperwhite 5 · 1236×1648",
+                "pw5se": "Kindle Paperwhite 5 Signature Edition · 1236×1648",
+                "kt5": "Kindle (11th gen, 2022) · 1072×1448",
+                "ks": "Kindle Scribe · 1860×2480",
+                "pw6": "Kindle Paperwhite 6 (2024) · 1272×1696",
+                "kt6": "Kindle (12th gen, 2024) · 1072×1448",
+                "ks2": "Kindle Scribe (2024) · 1860×2480",
+                "kcs": "Kindle Colorsoft · 1264×1680",
+                "kcs2": "Kindle Colorsoft (2025) · 1264×1680",
+                "ks3": "Kindle Scribe (3rd gen, 2025)",
+                "kscs": "Kindle Scribe Colorsoft"
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "k2",
+              "dx",
+              "dxg",
+              "k3",
+              "k4",
+              "k4b",
+              "kt",
+              "pw1",
+              "pw2",
+              "kt2",
+              "kv",
+              "pw3",
+              "koa",
+              "kt3",
+              "koa2",
+              "pw4",
+              "kt4",
+              "koa3",
+              "pw5",
+              "pw5se",
+              "kt5",
+              "ks",
+              "pw6",
+              "kt6",
+              "ks2",
+              "kcs",
+              "kcs2",
+              "ks3",
+              "kscs"
+            ]
+          },
+          "intervalMs": {
+            "title": "Asks every",
+            "description": "At the start of each minute (or each interval), by Kiosko’s clock: the Kindle is told how long to sleep. At least 30 s.",
+            "default": 60000,
+            "x-ui": {
+              "label": {
+                "en": "Asks every",
+                "es": "Pide cada",
+                "de": "Fragt alle",
+                "zh-Hans": "请求间隔",
+                "zh-Hant": "請求間隔"
+              },
+              "help": {
+                "en": "At the start of each minute (or each interval), by Kiosko’s clock: the Kindle is told how long to sleep. At least 30 s.",
+                "es": "Al empezar cada minuto (o cada intervalo), por el reloj de Kiosko: al Kindle se le dice cuánto dormir. Como poco, 30 s.",
+                "de": "Zu Beginn jeder Minute (oder jedes Intervalls), nach Kioskos Uhr: Dem Kindle wird gesagt, wie lange er schlafen soll. Mindestens 30 s.",
+                "zh-Hans": "按 Kiosko 的时钟，在每分钟（或每个间隔）开始时请求：会告诉 Kindle 睡多久。至少 30 秒。",
+                "zh-Hant": "依 Kiosko 的時鐘，在每分鐘（或每個間隔）開始時請求：會告訴 Kindle 睡多久。至少 30 秒。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 30000,
+            "maximum": 3600000
+          },
+          "fullEveryMs": {
+            "title": "Full refresh every",
+            "description": "A full refresh (with a flash) clears the ghosts that quick ones leave. Only with a change: an unchanged screen never flashes. 0: only for new pages.",
+            "default": 900000,
+            "x-ui": {
+              "label": {
+                "en": "Full refresh every",
+                "es": "Refresco completo cada",
+                "de": "Vollständig auffrischen alle",
+                "zh-Hans": "完整刷新间隔",
+                "zh-Hant": "完整刷新間隔"
+              },
+              "help": {
+                "en": "A full refresh (with a flash) clears the ghosts that quick ones leave. Only with a change: an unchanged screen never flashes. 0: only for new pages.",
+                "es": "Un refresco completo (con destello) limpia el fantasma que dejan los rápidos. Solo si algo cambia: una pantalla igual nunca destella. 0: solo al cambiar de página.",
+                "de": "Ein vollständiges Auffrischen (mit Blitz) entfernt die Geisterbilder schneller Auffrischungen. Nur bei einer Änderung: Ein unveränderter Bildschirm blitzt nie. 0: nur bei neuen Seiten.",
+                "zh-Hans": "完整刷新（会闪一下）可清除快速刷新留下的残影。只在有变化时进行：画面不变就不会闪。0：只在换页时。",
+                "zh-Hant": "完整刷新（會閃一下）可清除快速刷新留下的殘影。只在有變化時進行：畫面不變就不會閃。0：只在換頁時。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "fullOnTheHour": {
+            "title": "Also on the hour",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Also on the hour",
+                "es": "También a la hora en punto",
+                "de": "Auch zur vollen Stunde",
+                "zh-Hans": "整点也完整刷新",
+                "zh-Hant": "整點也完整刷新"
+              }
+            },
+            "type": "boolean"
+          },
+          "fullAbovePct": {
+            "title": "Full refresh when this much changes",
+            "description": "Of the screen’s pixels: a new page. 0: never for this.",
+            "default": 15,
+            "x-ui": {
+              "label": {
+                "en": "Full refresh when this much changes",
+                "es": "Refresco completo si cambia más de",
+                "de": "Vollständig auffrischen ab dieser Änderung",
+                "zh-Hans": "变化超过此比例时完整刷新",
+                "zh-Hant": "變化超過此比例時完整刷新"
+              },
+              "help": {
+                "en": "Of the screen’s pixels: a new page. 0: never for this.",
+                "es": "De los píxeles de la pantalla: una página nueva. 0: nunca por esto.",
+                "de": "Der Pixel des Bildschirms: eine neue Seite. 0: nie deswegen.",
+                "zh-Hans": "占屏幕像素的比例：相当于换了一页。0：不因此刷新。",
+                "zh-Hant": "佔螢幕像素的比例：相當於換了一頁。0：不因此刷新。"
+              },
+              "unit": "%"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "depth": {
+            "title": "Picture depth",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Picture depth",
+                "es": "Profundidad de la imagen",
+                "de": "Bildtiefe",
+                "zh-Hans": "图片位深",
+                "zh-Hant": "圖片位元深度"
+              },
+              "advanced": true,
+              "labels": {
+                "4": {
+                  "en": "4-bit gray (smaller; not every eips takes it)",
+                  "es": "Gris de 4 bits (más pequeña; no todo eips la acepta)",
+                  "de": "4-Bit-Grau (kleiner; nicht jedes eips nimmt es)",
+                  "zh-Hans": "4 位灰度（更小；并非所有 eips 都支持）",
+                  "zh-Hant": "4 位元灰階（更小；並非所有 eips 都支援）"
+                },
+                "8": {
+                  "en": "8-bit gray",
+                  "es": "Gris de 8 bits",
+                  "de": "8-Bit-Grau",
+                  "zh-Hans": "8 位灰度",
+                  "zh-Hant": "8 位元灰階"
+                },
+                "auto": {
+                  "en": "Automatic (8-bit gray; colour on a Colorsoft)",
+                  "es": "Automática (gris de 8 bits; color en un Colorsoft)",
+                  "de": "Automatisch (8-Bit-Grau; Farbe auf einem Colorsoft)",
+                  "zh-Hans": "自动（8 位灰度；Colorsoft 为彩色）",
+                  "zh-Hant": "自動（8 位元灰階；Colorsoft 為彩色）"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "8",
+              "4"
+            ]
+          },
+          "host": {
+            "title": "Listen on",
+            "description": "0.0.0.0: the local network, where the Kindle is. 127.0.0.1: this computer only (tests).",
+            "default": "0.0.0.0",
+            "x-ui": {
+              "label": {
+                "en": "Listen on",
+                "es": "Escuchar en",
+                "de": "Lauscht auf",
+                "zh-Hans": "监听地址",
+                "zh-Hant": "監聽位址"
+              },
+              "help": {
+                "en": "0.0.0.0: the local network, where the Kindle is. 127.0.0.1: this computer only (tests).",
+                "es": "0.0.0.0: la red local, donde está el Kindle. 127.0.0.1: solo este ordenador (pruebas).",
+                "de": "0.0.0.0: das lokale Netz, wo der Kindle ist. 127.0.0.1: nur dieser Rechner (Tests).",
+                "zh-Hans": "0.0.0.0：局域网（Kindle 所在）。127.0.0.1：仅本机（测试用）。",
+                "zh-Hant": "0.0.0.0：區域網路（Kindle 所在）。127.0.0.1：僅本機（測試用）。"
+              },
+              "advanced": true
+            },
+            "x-risk": "network",
+            "type": "string"
+          },
+          "port": {
+            "title": "Port",
+            "description": "Every Kindle screen can share it: each has its own token.",
+            "default": 7433,
+            "x-ui": {
+              "label": {
+                "en": "Port",
+                "es": "Puerto",
+                "de": "Port",
+                "zh-Hans": "端口",
+                "zh-Hant": "連接埠"
+              },
+              "help": {
+                "en": "Every Kindle screen can share it: each has its own token.",
+                "es": "Todas las pantallas Kindle pueden compartirlo: cada una tiene su token.",
+                "de": "Alle Kindle-Bildschirme können ihn teilen: Jeder hat sein eigenes Token.",
+                "zh-Hans": "所有 Kindle 屏幕可共用：各自有自己的令牌。",
+                "zh-Hant": "所有 Kindle 螢幕可共用：各自有自己的權杖。"
+              },
+              "advanced": true
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "askOffsetMs": {
+            "title": "Asks this long after the minute turns",
+            "description": "Kiosko paints a second after the minute turns, so the picture is ready when the Kindle asks.",
+            "default": 5000,
+            "x-ui": {
+              "label": {
+                "en": "Asks this long after the minute turns",
+                "es": "Pide este rato después del cambio de minuto",
+                "de": "Fragt so lange nach dem Minutenwechsel",
+                "zh-Hans": "整分后多久请求",
+                "zh-Hant": "整分後多久請求"
+              },
+              "help": {
+                "en": "Kiosko paints a second after the minute turns, so the picture is ready when the Kindle asks.",
+                "es": "Kiosko pinta un segundo después del cambio de minuto, para que la imagen esté lista cuando la pida el Kindle.",
+                "de": "Kiosko zeichnet eine Sekunde nach dem Minutenwechsel, damit das Bild bereit ist, wenn der Kindle fragt.",
+                "zh-Hans": "Kiosko 在整分后一秒绘制，Kindle 请求时画面已就绪。",
+                "zh-Hant": "Kiosko 在整分後一秒繪製，Kindle 請求時畫面已就緒。"
+              },
+              "advanced": true,
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 2000,
+            "maximum": 30000
+          }
+        }
+      }
+    }
+  ],
+  "templates": [
+    {
+      "id": "kindle-6",
+      "name": {
+        "en": "Kindle 6″ (600×800)",
+        "es": "Kindle 6″ (600×800)",
+        "de": "Kindle 6″ (600×800)",
+        "zh-Hans": "Kindle 6 英寸（600×800）",
+        "zh-Hant": "Kindle 6 吋（600×800）"
+      },
+      "icon": "book-open",
+      "widgets": [
+        "core/clock",
+        "calendar/next",
+        "weather/forecast",
+        "flights/closest",
+        "kindle/status"
+      ],
+      "layouts": [
+        "wide",
+        "tall"
+      ]
+    },
+    {
+      "id": "kindle-hd",
+      "name": {
+        "en": "Kindle Paperwhite (1072×1448)",
+        "es": "Kindle Paperwhite (1072×1448)",
+        "de": "Kindle Paperwhite (1072×1448)",
+        "zh-Hans": "Kindle Paperwhite（1072×1448）",
+        "zh-Hant": "Kindle Paperwhite（1072×1448）"
+      },
+      "icon": "book-open",
+      "widgets": [
+        "core/clock",
+        "calendar/agenda",
+        "weather/forecast",
+        "calendar/next",
+        "flights/closest",
+        "kindle/status"
+      ],
+      "layouts": [
+        "wide",
+        "tall"
+      ]
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-kindle/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-kindle#readme"
+  },
+  "resources": {
+    "memoryMb": 15,
+    "cpu": "low",
+    "note": {
+      "en": "A Kindle screen keeps its last three pictures (a Paperwhite’s are about 1.5 MB each, raw) and encodes one PNG a minute.",
+      "es": "Una pantalla Kindle guarda sus tres últimas imágenes (las de un Paperwhite, unos 1,5 MB cada una sin comprimir) y codifica un PNG por minuto.",
+      "de": "Ein Kindle-Bildschirm behält seine letzten drei Bilder (die eines Paperwhite etwa 1,5 MB roh) und kodiert ein PNG pro Minute.",
+      "zh-Hans": "每个 Kindle 屏幕保留最近三张画面（Paperwhite 的每张未压缩约 1.5 MB），每分钟编码一张 PNG。",
+      "zh-Hant": "每個 Kindle 螢幕保留最近三張畫面（Paperwhite 的每張未壓縮約 1.5 MB），每分鐘編碼一張 PNG。"
+    }
+  }
+}

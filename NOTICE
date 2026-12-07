@@ -1,0 +1,25 @@
+kiosko-plugin-kindle
+Copyright (c) 2026 Loksly. MIT licence (see LICENSE).
+
+Kindle is a trademark of Amazon.com, Inc. or its affiliates. This plugin is
+not made, endorsed or supported by Amazon. It doesn't jailbreak a Kindle nor
+tell how; it serves pictures to a Kindle whose owner runs a client on it.
+
+Model table
+-----------
+src/profiles.ts and docs/models.md gather facts (panel sizes, device codes,
+framebuffer quirks, what eips takes, how a Kindle can be woken on a timer)
+from, read on 7 December 2026:
+
+- KOReader (AGPL-3.0), frontend/device/kindle/device.lua and koreader-base's
+  framebuffer code: https://github.com/koreader/koreader
+- FBInk (GPL-3.0), fbink_device_id.c and fbink_device_id.h:
+  https://github.com/NiLuJe/FBInk
+- The MobileRead wiki, "Kindle Serial Numbers" and "Eips":
+  https://wiki.mobileread.com
+- Wikipedia, "Amazon Kindle" (CC BY-SA 4.0): https://en.wikipedia.org/wiki/Amazon_Kindle
+- kindle-dash (MIT): https://github.com/pascalw/kindle-dash
+- TRMNL's Kindle client: https://github.com/usetrmnl/trmnl-kindle
+
+Only facts are taken (codes, sizes, which flags a program has); no code of
+theirs is in this plugin.
