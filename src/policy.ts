@@ -23,11 +23,16 @@ export interface RefreshOptions {
   fullEveryMs: number;
   /** Also at the first change of each hour. */
   fullOnTheHour: boolean;
-  /** A change of this much of the screen (0–100 %) is drawn in full: a new page. 0: never by size. */
+  /**
+   * A change of this much of the screen's pixels (0–100 %) is drawn in full: a
+   * new page. Pages are mostly paper: in the end-to-end test a new page changed
+   * 19 % of a Kindle 4's pixels, a minute of a clock and countdowns about 1 %.
+   * 0: never by size.
+   */
   fullAbovePct: number;
 }
 
-export const DEFAULT_REFRESH: RefreshOptions = { fullEveryMs: 15 * 60_000, fullOnTheHour: false, fullAbovePct: 50 };
+export const DEFAULT_REFRESH: RefreshOptions = { fullEveryMs: 15 * 60_000, fullOnTheHour: false, fullAbovePct: 15 };
 
 export interface RefreshInput {
   /** Whether the Kindle said which picture it has and Kiosko still knows it. */

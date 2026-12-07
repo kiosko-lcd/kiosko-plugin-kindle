@@ -15,8 +15,8 @@ test('the Kindle doesn’t know what it shows: full', () => {
 
 test('a small change is partial; a big one (a new page) full', () => {
   assert.deepEqual(decide(base, DEFAULT_REFRESH), { refresh: 'partial', reason: 'change' });
-  assert.deepEqual(decide({ ...base, fraction: 0.5 }, DEFAULT_REFRESH), { refresh: 'full', reason: 'big' });
-  assert.equal(decide({ ...base, fraction: 0.49 }, DEFAULT_REFRESH).refresh, 'partial');
+  assert.deepEqual(decide({ ...base, fraction: 0.187 }, DEFAULT_REFRESH), { refresh: 'full', reason: 'big' }, 'the agenda page after the clock one, in the e2e');
+  assert.equal(decide({ ...base, fraction: 0.149 }, DEFAULT_REFRESH).refresh, 'partial');
   assert.equal(decide({ ...base, fraction: 0.9 }, { ...DEFAULT_REFRESH, fullAbovePct: 0 }).refresh, 'partial');
 });
 
