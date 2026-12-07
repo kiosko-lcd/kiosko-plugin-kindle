@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import type { DeviceFrame, DevicePresence } from '@kiosko/sdk';
 import { diff, type Rect } from './diff.ts';
 import { decide, nextAsk, whole, type Refresh, type RefreshOptions } from './policy.ts';
-import { encodePng, type PngKind } from './png.ts';
+import { encodePngAsync, type PngKind } from './png.ts';
 import { chooseProfile, detect, type KindleProfile } from './profiles.ts';
 import type { Reply, Route } from './server.ts';
 
@@ -72,7 +72,7 @@ interface Entry {
   stride: number;
   bpp: 1 | 4;
   pixels: Buffer;
-  png: Buffer | null;
+  png: Promise<Buffer> | null;
 }
 
 /** Pictures kept by their etag, so a Kindle's `have` can be compared with the new one. */
@@ -169,8 +169,8 @@ export class KindleScreen implements Route {
     return e;
   }
 
-  private pngOf(e: Entry): Buffer {
-    e.png ??= encodePng(e.pixels, e.width, e.height, e.stride, e.kind);
+  private pngOf(e: Entry): Promise<Buffer> {
+    e.png ??= encodePngAsync(e.pixels, e.width, e.height, e.stride, e.kind);
     return e.png;
   }
 
@@ -195,10 +195,10 @@ export class KindleScreen implements Route {
     return { status: 404, headers: { 'content-type': 'text/plain' }, body: 'error=not-found\n' };
   }
 
-  private picture(e: Entry, ifNoneMatch: string | undefined): Reply {
+  private async picture(e: Entry, ifNoneMatch: string | undefined): Promise<Reply> {
     const etag = `"${e.etag}"`;
     if (ifNoneMatch && ifNoneMatch.split(',').some((t) => t.trim().replace(/^W\//, '') === etag)) return { status: 304, headers: { etag } };
-    return { status: 200, headers: { 'content-type': 'image/png', etag }, body: this.pngOf(e) };
+    return { status: 200, headers: { 'content-type': 'image/png', etag }, body: await this.pngOf(e) };
   }
 
   /** The answer to `GET /v1/<token>/next`: what to draw, and when to ask again. */
@@ -241,7 +241,7 @@ export class KindleScreen implements Route {
     if (d.refresh === 'full') s.lastFullAt = now;
     s.lastRefresh = d.refresh;
     const rect: Rect = d.refresh === 'partial' && change.rect ? change.rect : whole(cur.width, cur.height);
-    const png = this.pngOf(cur);
+    const png = await this.pngOf(cur);
     lines.push(
       ['refresh', d.refresh],
       ['reason', d.reason],

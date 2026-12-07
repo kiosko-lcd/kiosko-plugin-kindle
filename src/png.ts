@@ -13,7 +13,13 @@
  * `decodePng` reads back what `encodePng` writes (and any non-interlaced
  * grayscale or RGB PNG of 8 bits or less): for the tests and the e2e script.
  */
-import { crc32, deflateSync, inflateSync } from 'node:zlib';
+import { promisify } from 'node:util';
+import { crc32, deflate, deflateSync, inflateSync } from 'node:zlib';
+
+const deflateAsync = promisify(deflate);
+
+/** zlib's level: on the e2e's pages 6 is about 8 % bigger than 9 in an eighth of the time (34 ms, not 212, for a Paperwhite page). */
+const LEVEL = 6;
 
 export type PngKind = 'gray4' | 'gray8' | 'rgb8';
 
@@ -38,7 +44,7 @@ export const rowBytes = (kind: PngKind, width: number): number => (kind === 'gra
  * None or Up, whichever leaves smaller numbers: pages are text on white,
  * where Up turns repeated rows into zeros.
  */
-export function encodePng(pixels: Uint8Array, width: number, height: number, stride: number, kind: PngKind): Buffer {
+function filtered(pixels: Uint8Array, width: number, height: number, stride: number, kind: PngKind): { raw: Buffer; ihdr: Buffer } {
   const rb = rowBytes(kind, width);
   const raw = Buffer.alloc((rb + 1) * height);
   let prev = Buffer.alloc(rb);
@@ -82,7 +88,20 @@ export function encodePng(pixels: Uint8Array, width: number, height: number, str
   ihdr[10] = 0; // deflate
   ihdr[11] = 0; // adaptive filtering
   ihdr[12] = 0; // not interlaced
-  return Buffer.concat([SIGNATURE, chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
+  return { raw, ihdr };
+}
+
+const assemble = (ihdr: Buffer, idat: Buffer): Buffer => Buffer.concat([SIGNATURE, chunk('IHDR', ihdr), chunk('IDAT', idat), chunk('IEND', Buffer.alloc(0))]);
+
+export function encodePng(pixels: Uint8Array, width: number, height: number, stride: number, kind: PngKind): Buffer {
+  const { raw, ihdr } = filtered(pixels, width, height, stride, kind);
+  return assemble(ihdr, deflateSync(raw, { level: LEVEL }));
+}
+
+/** The same, compressing on libuv's thread pool: Kiosko's event loop doesn't wait for it. */
+export async function encodePngAsync(pixels: Uint8Array, width: number, height: number, stride: number, kind: PngKind): Promise<Buffer> {
+  const { raw, ihdr } = filtered(pixels, width, height, stride, kind);
+  return assemble(ihdr, await deflateAsync(raw, { level: LEVEL }));
 }
 
 export interface DecodedPng {
